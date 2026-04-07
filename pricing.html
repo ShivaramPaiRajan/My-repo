@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zoho Backstage — Pricing</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #fff;
+    background: linear-gradient(135deg, #0a1628 0%, #0d2137 30%, #0f3049 50%, #0a2a3f 70%, #081c2e 100%);
+    min-height: 100vh;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 60px 20px 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 60px;
+    margin-bottom: 40px;
+  }
+
+  .hero-left {
+    text-align: left;
+    max-width: 500px;
+  }
+
+  .hero-left h1 {
+    font-size: 42px;
+    font-weight: 800;
+    line-height: 1.15;
+    font-style: italic;
+  }
+
+  .hero-right {
+    text-align: left;
+    max-width: 480px;
+    padding-top: 10px;
+  }
+
+  .hero-right p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #cdd6e0;
+    margin-bottom: 18px;
+  }
+
+  .hero-checks {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+
+  .hero-checks span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .hero-checks .check-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid #4ade80;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #4ade80;
+  }
+
+  /* ── Main Toggle (3 tabs) ── */
+  .main-toggle-wrapper {
+    display: flex;
+    justify-content: center;
+    margin: 30px 0 20px;
+  }
+
+  .main-toggle {
+    display: inline-flex;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50px;
+    padding: 5px;
+    position: relative;
+  }
+
+  .main-toggle button {
+    padding: 12px 32px;
+    border: none;
+    background: transparent;
+    color: #aab;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 50px;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+
+  .main-toggle button.active {
+    background: #fff;
+    color: #1a1a2e;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+
+  .main-toggle button:hover:not(.active) {
+    color: #fff;
+  }
+
+  /* Tooltip arrow for active tab */
+  .main-toggle button.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid #fff;
+  }
+
+  /* ── Pricing Sections ── */
+  .pricing-section {
+    display: none;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  .pricing-section.active {
+    display: block;
+  }
+
+  /* ── Monthly/Yearly Toggle ── */
+  .billing-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-right: 10px;
+  }
+
+  .billing-toggle span {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .toggle-switch {
+    width: 48px;
+    height: 26px;
+    background: #1a56db;
+    border-radius: 13px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .toggle-switch::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+    transition: 0.3s;
+  }
+
+  .save-badge {
+    background: #fbbf24;
+    color: #1a1a2e;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* ── Subscription / Pay-per-event Cards ── */
+  .plan-cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+  }
+
+  .plan-card {
+    background: #fff;
+    color: #1a1a2e;
+    padding: 36px 28px;
+    text-align: center;
+    border-right: 1px solid #e5e7eb;
+    position: relative;
+  }
+
+  .plan-card:first-child { border-radius: 12px 0 0 12px; }
+  .plan-card:last-child { border-radius: 0 12px 12px 0; border-right: none; }
+
+  .plan-card.popular {
+    background: #1a3fc7;
+    color: #fff;
+    border-right: none;
+    border-radius: 12px;
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(26,63,199,0.4);
+  }
+
+  .popular-badge {
+    background: rgba(255,255,255,0.2);
+    color: #fbbf24;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 6px 16px;
+    border-radius: 4px;
+    margin-bottom: 12px;
+    display: inline-block;
+  }
+
+  .plan-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .plan-card .plan-desc {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #6b7280;
+    margin-bottom: 20px;
+    min-height: 40px;
+  }
+
+  .plan-card.popular .plan-desc { color: #c7d2fe; }
+
+  .plan-price {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .plan-price .currency {
+    font-size: 22px;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .plan-card .per-month {
+    font-size: 13px;
+    color: #9ca3af;
+  }
+
+  .plan-card.popular .per-month { color: #a5b4fc; }
+
+  /* ── DFY Section ── */
+  .dfy-section {
+    padding: 0 20px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .dfy-intro {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .dfy-intro h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+
+  .dfy-intro p {
+    color: #94a3b8;
+    font-size: 15px;
+  }
+
+  /* ── DFY Package Cards ── */
+  .dfy-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    margin-bottom: 50px;
+  }
+
+  .dfy-card {
+    background: #fff;
+    color: #1a1a2e;
+    padding: 36px 28px;
+    text-align: center;
+    border-right: 1px solid #e5e7eb;
+    position: relative;
+  }
+
+  .dfy-card:first-child { border-radius: 12px 0 0 12px; }
+  .dfy-card:last-child { border-radius: 0 12px 12px 0; border-right: none; }
+
+  .dfy-card.popular {
+    background: #1a3fc7;
+    color: #fff;
+    border-right: none;
+    border-radius: 12px;
+    transform: scale(1.03);
+    z-index: 2;
+    box-shadow: 0 8px 30px rgba(26,63,199,0.4);
+  }
+
+  .dfy-card h3 {
+    font-size: 20px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+  }
+
+  .dfy-card .plan-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #6b7280;
+    margin-bottom: 24px;
+    min-height: 45px;
+  }
+
+  .dfy-card.popular .plan-desc { color: #c7d2fe; }
+
+  .dfy-price {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .dfy-price .currency {
+    font-size: 20px;
+    vertical-align: super;
+    margin-right: 2px;
+  }
+
+  .dfy-card .from-label {
+    font-size: 12px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .dfy-card.popular .from-label { color: #a5b4fc; }
+
+  .dfy-card .attendee-note {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 10px;
+  }
+
+  .dfy-card.popular .attendee-note { color: #a5b4fc; }
+
+  /* ── Scope Comparison Table ── */
+  .scope-section {
+    margin-bottom: 50px;
+  }
+
+  .scope-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .scope-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .scope-table thead th {
+    background: rgba(255,255,255,0.1);
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .scope-table thead th:first-child {
+    text-align: left;
+    width: 45%;
+  }
+
+  .scope-table tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: #cbd5e1;
+  }
+
+  .scope-table tbody td:first-child {
+    text-align: left;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  .scope-table tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  .scope-table .check { color: #4ade80; font-weight: 700; font-size: 16px; }
+  .scope-table .dash { color: #64748b; font-size: 16px; }
+  .scope-table .num { color: #fbbf24; font-weight: 700; }
+
+  /* ── Add-ons Table ── */
+  .addons-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  .addons-section .subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 24px;
+  }
+
+  .addons-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255,255,255,0.05);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 30px;
+  }
+
+  .addons-table thead th {
+    background: rgba(255,255,255,0.1);
+    padding: 14px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .addons-table thead th:last-child {
+    text-align: right;
+  }
+
+  .addons-table tbody td {
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #cbd5e1;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .addons-table tbody td:last-child {
+    text-align: right;
+    color: #fbbf24;
+    font-weight: 600;
+  }
+
+  .addons-table tbody tr:hover {
+    background: rgba(255,255,255,0.03);
+  }
+
+  /* Notes */
+  .notes {
+    background: rgba(255,255,255,0.04);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-top: 20px;
+  }
+
+  .notes h4 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #e2e8f0;
+  }
+
+  .notes ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .notes ul li {
+    font-size: 12px;
+    color: #94a3b8;
+    line-height: 1.7;
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .notes ul li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: #64748b;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .plan-cards { grid-template-columns: 1fr 1fr; gap: 16px; }
+    .plan-card { border-radius: 12px !important; border-right: none; }
+    .dfy-cards { grid-template-columns: 1fr; gap: 16px; }
+    .dfy-card { border-radius: 12px !important; border-right: none; }
+    .hero-top { flex-direction: column; align-items: center; text-align: center; }
+    .hero-left, .hero-right { text-align: center; }
+    .scope-table, .addons-table { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── Hero ─── -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="hero-left">
+      <h1>All-in-one event software.<br>Simple, scalable pricing.</h1>
+    </div>
+    <div class="hero-right">
+      <p>Whatever your business goals, whatever your event strategy—we've got a pricing plan that works for you.</p>
+      <div class="hero-checks">
+        <span><span class="check-icon">✓</span> Unlimited events</span>
+        <span><span class="check-icon">✓</span> 0% commission event ticketing</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Main Toggle (3 tabs) ── -->
+  <div class="main-toggle-wrapper">
+    <div class="main-toggle">
+      <button class="active" onclick="switchTab('subscription', this)">Subscription</button>
+      <button onclick="switchTab('payperuse', this)">Pay per event</button>
+      <button onclick="switchTab('dfy', this)">Done-for-you</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 1: Subscription                     -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-subscription" class="pricing-section active">
+  <div class="billing-toggle">
+    <span>Monthly</span>
+    <div class="toggle-switch"></div>
+    <span>Yearly</span>
+    <span class="save-badge">Save 17% instantly</span>
+  </div>
+
+  <div class="plan-cards">
+    <div class="plan-card">
+      <h3>Free</h3>
+      <p class="plan-desc">For individuals and small teams just getting started with events</p>
+      <div class="plan-price"><span class="currency">₹</span>0</div>
+      <p class="per-month">/month, billed yearly</p>
+    </div>
+    <div class="plan-card">
+      <h3>Essentials</h3>
+      <p class="plan-desc">For teams looking to engage an audience and build a community through events</p>
+      <div class="plan-price"><span class="currency">₹</span>6,583</div>
+      <p class="per-month">/month, billed yearly</p>
+    </div>
+    <div class="plan-card popular">
+      <div class="popular-badge">✦ MOST POPULAR ✦</div>
+      <h3>Premium</h3>
+      <p class="plan-desc">For eventprofs requiring more flexibility and freedom with their event planning</p>
+      <div class="plan-price"><span class="currency">₹</span>12,417</div>
+      <p class="per-month">/month, billed yearly</p>
+    </div>
+    <div class="plan-card">
+      <h3>Ultimate</h3>
+      <p class="plan-desc">For organizations and agencies planning events of all types and sizes</p>
+      <div class="plan-price"><span class="currency">₹</span>24,917</div>
+      <p class="per-month">/month, billed yearly</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 2: Pay per event                    -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-payperuse" class="pricing-section">
+  <div class="billing-toggle">
+    <span style="color:#94a3b8; font-size:13px;">Per-event pricing — pay only for what you use</span>
+  </div>
+
+  <div class="plan-cards">
+    <div class="plan-card">
+      <h3>Free</h3>
+      <p class="plan-desc">For individuals and small teams just getting started with events</p>
+      <div class="plan-price"><span class="currency">₹</span>0</div>
+      <p class="per-month">/event</p>
+    </div>
+    <div class="plan-card">
+      <h3>Essentials</h3>
+      <p class="plan-desc">For teams looking to engage an audience and build a community through events</p>
+      <div class="plan-price"><span class="currency">₹</span>9,875</div>
+      <p class="per-month">/event</p>
+    </div>
+    <div class="plan-card popular">
+      <div class="popular-badge">✦ MOST POPULAR ✦</div>
+      <h3>Premium</h3>
+      <p class="plan-desc">For eventprofs requiring more flexibility and freedom with their event planning</p>
+      <div class="plan-price"><span class="currency">₹</span>18,625</div>
+      <p class="per-month">/event</p>
+    </div>
+    <div class="plan-card">
+      <h3>Ultimate</h3>
+      <p class="plan-desc">For organizations and agencies planning events of all types and sizes</p>
+      <div class="plan-price"><span class="currency">₹</span>37,375</div>
+      <p class="per-month">/event</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- SECTION 3: Done-for-you                     -->
+<!-- ═══════════════════════════════════════════ -->
+<div id="section-dfy" class="pricing-section">
+  <div class="dfy-section">
+
+    <!-- Jumpstart Packages -->
+    <div class="dfy-intro">
+      <h2>Jumpstart Packages</h2>
+      <p>Expert-led implementation so you can focus on your event, not the setup.</p>
+    </div>
+
+    <div class="dfy-cards">
+      <div class="dfy-card">
+        <h3>Quick Launch</h3>
+        <p class="plan-desc">We configure the core event setup correctly. Your team runs the event operations.</p>
+        <div class="from-label">STARTING FROM</div>
+        <div class="dfy-price"><span class="currency">$</span>1,000</div>
+        <p class="attendee-note">For events up to 2,000 attendees</p>
+      </div>
+      <div class="dfy-card popular">
+        <div class="popular-badge">✦ MOST POPULAR ✦</div>
+        <h3>End-to-End Implementation</h3>
+        <p class="plan-desc">We fully own the event build inside Zoho Backstage, from setup to readiness.</p>
+        <div class="from-label">STARTING FROM</div>
+        <div class="dfy-price"><span class="currency">$</span>2,000</div>
+        <p class="attendee-note">For events up to 2,000 attendees</p>
+      </div>
+      <div class="dfy-card">
+        <h3>Premiere Runshow</h3>
+        <p class="plan-desc">We take operational ownership with priority delivery and live event-day control.</p>
+        <div class="from-label">STARTING FROM</div>
+        <div class="dfy-price"><span class="currency">$</span>3,500</div>
+        <p class="attendee-note">For events up to 2,000 attendees</p>
+      </div>
+    </div>
+
+    <!-- Scope Comparison -->
+    <div class="scope-section">
+      <h2>Detailed Scope Comparison</h2>
+      <table class="scope-table">
+        <thead>
+          <tr>
+            <th>Scope of Work</th>
+            <th>Quick Launch</th>
+            <th>End-to-End</th>
+            <th>Premiere Runshow</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Event discovery and workflow planning</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Registration workflows designed and configured</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Custom registration forms built and validated</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Attendee data setup and management</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>QR code generation and validation flows configured</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Check-in, access, and attendance flows prepared</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Agenda structure mapped to sessions and speakers</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Event communication workflows configured (email)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Attendee mobile app configured and tested</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Exhibitor and sponsor workflows (standard)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Advanced ticketing and access logic implemented</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>WhatsApp communication flows configured*</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Networking workflows (chat and meetings) configured</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Exhibitor onboarding and lead-capture setup</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Sponsor benefit mapping and execution workflows</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Exhibition floor plan configured</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>White-label branding applied across attendee touchpoints</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Dry runs conducted to simulate real event flows</td><td class="num">1</td><td class="num">2</td><td class="num">4</td></tr>
+          <tr><td>Implementation tracking and milestone ownership</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Closed coordination channel for execution</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Dedicated implementation lead</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Priority SLA and escalation ownership</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Live event-day monitoring and escalation management</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Post-event data exports and structured handover</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+          <tr><td>Post-event reporting support</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+          <tr><td>Complete training for your team for future events</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Add-ons -->
+    <div class="addons-section">
+      <h2>Optional Add-Ons</h2>
+      <p class="subtitle">These apply across all packages and are added only when required.</p>
+      <table class="addons-table">
+        <thead>
+          <tr>
+            <th>Add-on</th>
+            <th>Pricing (USD)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>High-volume attendee handling (2,000+)</td><td>$300 per additional 1,000 attendees</td></tr>
+          <tr><td>On-site Zoho Backstage expert (same country)</td><td>$700 per expert per event</td></tr>
+          <tr><td>On-site Zoho Backstage expert (international)</td><td>$900 per expert per event</td></tr>
+          <tr><td>Printer rentals (delivery, setup, testing included)</td><td>$30 per unit</td></tr>
+          <tr><td>Laptop rentals (delivery, setup, testing included)</td><td>$50 per unit</td></tr>
+          <tr><td>Branded event microsite design (up to 8 pages)</td><td>$600 per event</td></tr>
+          <tr><td>Regular badge printing (standard stock)</td><td>$1 per badge</td></tr>
+          <tr><td>Premium / VIP badge printing</td><td>$1.50 per badge</td></tr>
+        </tbody>
+      </table>
+
+      <div class="notes">
+        <h4>Notes</h4>
+        <ul>
+          <li>WhatsApp message credits are purchased directly from Meta and are not included.</li>
+          <li>Travel and accommodation for international on-site support are billed at actuals.</li>
+          <li>Rush timelines or exceptional operational complexity may require scope revalidation.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function switchTab(tab, btn) {
+  // Toggle buttons
+  document.querySelectorAll('.main-toggle button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+
+  // Toggle sections
+  document.querySelectorAll('.pricing-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('section-' + tab).classList.add('active');
+}
+</script>
+
+</body>
+</html>
