@@ -271,215 +271,245 @@
 
   .plan-card.popular .per-month { color: #a5b4fc; }
 
-  /* ── DFY Section ── */
-  .dfy-section {
-    padding: 0 20px 60px;
-    max-width: 1200px;
-    margin: 0 auto;
-  }
-
-  .dfy-intro {
-    text-align: center;
-    margin-bottom: 40px;
-  }
-
-  .dfy-intro h2 {
-    font-size: 28px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-
-  .dfy-intro p {
-    color: #94a3b8;
-    font-size: 15px;
-  }
-
-  /* ── DFY Package Cards ── */
+  /* ── DFY Cards (2 side-by-side, matching original style) ── */
   .dfy-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1fr 1fr;
     gap: 0;
-    margin-bottom: 50px;
+    margin-bottom: 0;
   }
 
   .dfy-card {
     background: #fff;
     color: #1a1a2e;
-    padding: 36px 28px;
+    padding: 40px 32px 32px;
     text-align: center;
-    border-right: 1px solid #e5e7eb;
     position: relative;
   }
 
-  .dfy-card:first-child { border-radius: 12px 0 0 12px; }
-  .dfy-card:last-child { border-radius: 0 12px 12px 0; border-right: none; }
+  .dfy-card:first-child { border-radius: 12px 0 0 0; border-right: 1px solid #e5e7eb; }
+  .dfy-card:last-child { border-radius: 0 12px 0 0; }
 
   .dfy-card.popular {
     background: #1a3fc7;
     color: #fff;
     border-right: none;
-    border-radius: 12px;
+    border-radius: 12px 12px 0 0;
     transform: scale(1.03);
     z-index: 2;
     box-shadow: 0 8px 30px rgba(26,63,199,0.4);
   }
 
   .dfy-card h3 {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    margin-bottom: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
   }
 
   .dfy-card .plan-desc {
     font-size: 13px;
-    line-height: 1.6;
+    line-height: 1.5;
     color: #6b7280;
-    margin-bottom: 24px;
-    min-height: 45px;
+    margin-bottom: 20px;
+    min-height: 40px;
   }
 
   .dfy-card.popular .plan-desc { color: #c7d2fe; }
 
   .dfy-price {
-    font-size: 44px;
+    font-size: 48px;
     font-weight: 800;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .dfy-price .currency {
-    font-size: 20px;
+    font-size: 22px;
     vertical-align: super;
     margin-right: 2px;
   }
 
-  .dfy-card .from-label {
+  .dfy-card .price-note {
+    font-size: 13px;
+    color: #9ca3af;
+    margin-bottom: 20px;
+  }
+
+  .dfy-card.popular .price-note { color: #a5b4fc; }
+
+  /* CTA Buttons */
+  .btn-cta {
+    display: inline-block;
+    padding: 14px 36px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    margin-bottom: 14px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .btn-primary {
+    background: #1a1a2e;
+    color: #fff;
+  }
+
+  .btn-highlight {
+    background: #ef4444;
+    color: #fff;
+  }
+
+  .btn-link {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a2e;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .dfy-card.popular .btn-link { color: #e0e7ff; }
+
+  /* Feature lists under cards */
+  .dfy-features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .dfy-feature-col {
+    background: #fff;
+    padding: 28px 32px 36px;
+    border-top: 1px solid #e5e7eb;
+  }
+
+  .dfy-feature-col:first-child { border-right: 1px solid #e5e7eb; border-radius: 0 0 0 12px; }
+  .dfy-feature-col:last-child { border-radius: 0 0 12px 0; }
+
+  .dfy-feature-col.popular-features {
+    background: #fff;
+    border-top: none;
+  }
+
+  .dfy-feature-col h4 {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1a1a2e;
+    margin-bottom: 16px;
+  }
+
+  .dfy-feature-col ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .dfy-feature-col ul li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    color: #374151;
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .dfy-feature-col .feat-check {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #dcfce7;
+    color: #16a34a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+
+  .dfy-feature-col .section-label {
     font-size: 12px;
+    font-weight: 700;
     color: #9ca3af;
     text-transform: uppercase;
     letter-spacing: 1px;
-    margin-bottom: 4px;
+    margin: 18px 0 12px;
+    padding-top: 14px;
+    border-top: 1px solid #f3f4f6;
   }
 
-  .dfy-card.popular .from-label { color: #a5b4fc; }
-
-  .dfy-card .attendee-note {
-    font-size: 12px;
-    color: #9ca3af;
-    margin-top: 10px;
+  .dfy-feature-col .section-label:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
   }
 
-  .dfy-card.popular .attendee-note { color: #a5b4fc; }
-
-  /* ── Scope Comparison Table ── */
-  .scope-section {
-    margin-bottom: 50px;
-  }
-
-  .scope-section h2 {
-    font-size: 24px;
-    font-weight: 700;
+  /* Add-ons strip */
+  .addons-strip {
+    margin-top: 40px;
     text-align: center;
+  }
+
+  .addons-strip h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .addon-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
     margin-bottom: 24px;
   }
 
-  .scope-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .scope-table thead th {
-    background: rgba(255,255,255,0.1);
-    padding: 14px 16px;
-    font-size: 13px;
-    font-weight: 700;
+  .addon-item {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 20px 24px;
+    min-width: 220px;
     text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
   }
 
-  .scope-table thead th:first-child {
-    text-align: left;
-    width: 45%;
-  }
-
-  .scope-table tbody td {
-    padding: 12px 16px;
-    font-size: 13px;
-    text-align: center;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-    color: #cbd5e1;
-  }
-
-  .scope-table tbody td:first-child {
-    text-align: left;
-    color: #e2e8f0;
-    font-weight: 500;
-  }
-
-  .scope-table tbody tr:hover {
-    background: rgba(255,255,255,0.03);
-  }
-
-  .scope-table .check { color: #4ade80; font-weight: 700; font-size: 16px; }
-  .scope-table .dash { color: #64748b; font-size: 16px; }
-  .scope-table .num { color: #fbbf24; font-weight: 700; }
-
-  /* ── Add-ons Table ── */
-  .addons-section h2 {
-    font-size: 24px;
-    font-weight: 700;
-    text-align: center;
-    margin-bottom: 8px;
-  }
-
-  .addons-section .subtitle {
-    text-align: center;
-    color: #94a3b8;
-    font-size: 13px;
-    margin-bottom: 24px;
-  }
-
-  .addons-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: rgba(255,255,255,0.05);
-    border-radius: 12px;
-    overflow: hidden;
-    margin-bottom: 30px;
-  }
-
-  .addons-table thead th {
-    background: rgba(255,255,255,0.1);
-    padding: 14px 16px;
-    font-size: 13px;
-    font-weight: 700;
-    text-align: left;
-    border-bottom: 1px solid rgba(255,255,255,0.1);
-  }
-
-  .addons-table thead th:last-child {
-    text-align: right;
-  }
-
-  .addons-table tbody td {
-    padding: 12px 16px;
-    font-size: 13px;
-    color: #cbd5e1;
-    border-bottom: 1px solid rgba(255,255,255,0.06);
-  }
-
-  .addons-table tbody td:last-child {
-    text-align: right;
-    color: #fbbf24;
+  .addon-item .addon-name {
+    font-size: 14px;
     font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 6px;
   }
 
-  .addons-table tbody tr:hover {
-    background: rgba(255,255,255,0.03);
+  .addon-item .addon-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fbbf24;
+  }
+
+  .addon-item .addon-unit {
+    font-size: 12px;
+    color: #94a3b8;
+  }
+
+  .addon-item.addon-custom {
+    border-color: rgba(251,191,36,0.3);
+    background: rgba(251,191,36,0.05);
+  }
+
+  .addon-item.addon-custom .addon-price {
+    font-size: 14px;
+    color: #fbbf24;
   }
 
   /* Notes */
@@ -487,14 +517,10 @@
     background: rgba(255,255,255,0.04);
     border-radius: 10px;
     padding: 20px 24px;
-    margin-top: 20px;
-  }
-
-  .notes h4 {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 10px;
-    color: #e2e8f0;
+    margin-top: 24px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
   .notes ul {
@@ -523,9 +549,11 @@
     .plan-card { border-radius: 12px !important; border-right: none; }
     .dfy-cards { grid-template-columns: 1fr; gap: 16px; }
     .dfy-card { border-radius: 12px !important; border-right: none; }
+    .dfy-features { grid-template-columns: 1fr; }
+    .dfy-feature-col { border-radius: 0 !important; border-right: none !important; }
+    .dfy-feature-col:last-child { border-radius: 0 0 12px 12px !important; }
     .hero-top { flex-direction: column; align-items: center; text-align: center; }
     .hero-left, .hero-right { text-align: center; }
-    .scope-table, .addons-table { font-size: 12px; }
   }
 </style>
 </head>
@@ -637,116 +665,106 @@
 <!-- SECTION 3: Done-for-you                     -->
 <!-- ═══════════════════════════════════════════ -->
 <div id="section-dfy" class="pricing-section">
-  <div class="dfy-section">
 
-    <!-- Jumpstart Packages -->
-    <div class="dfy-intro">
-      <h2>Jumpstart Packages</h2>
-      <p>Expert-led implementation so you can focus on your event, not the setup.</p>
+  <!-- Two package cards side-by-side -->
+  <div class="dfy-cards">
+    <!-- Quick Launch -->
+    <div class="dfy-card">
+      <h3>Quick Launch</h3>
+      <p class="plan-desc">We set up your event on Zoho Backstage. Your team takes it from there.</p>
+      <div class="dfy-price"><span class="currency">$</span>1,400</div>
+      <p class="price-note">one-time, per event</p>
+      <button class="btn-cta btn-primary" onclick="window.open('#book-a-call')">GET STARTED</button>
+      <a class="btn-link" href="#book-a-call">Book a free consultation</a>
     </div>
-
-    <div class="dfy-cards">
-      <div class="dfy-card">
-        <h3>Quick Launch</h3>
-        <p class="plan-desc">We configure the core event setup correctly. Your team runs the event operations.</p>
-        <div class="from-label">STARTING FROM</div>
-        <div class="dfy-price"><span class="currency">$</span>1,000</div>
-        <p class="attendee-note">For events up to 2,000 attendees</p>
-      </div>
-      <div class="dfy-card popular">
-        <div class="popular-badge">✦ MOST POPULAR ✦</div>
-        <h3>End-to-End Implementation</h3>
-        <p class="plan-desc">We fully own the event build inside Zoho Backstage, from setup to readiness.</p>
-        <div class="from-label">STARTING FROM</div>
-        <div class="dfy-price"><span class="currency">$</span>2,000</div>
-        <p class="attendee-note">For events up to 2,000 attendees</p>
-      </div>
-      <div class="dfy-card">
-        <h3>Premiere Runshow</h3>
-        <p class="plan-desc">We take operational ownership with priority delivery and live event-day control.</p>
-        <div class="from-label">STARTING FROM</div>
-        <div class="dfy-price"><span class="currency">$</span>3,500</div>
-        <p class="attendee-note">For events up to 2,000 attendees</p>
-      </div>
+    <!-- End-to-End -->
+    <div class="dfy-card popular">
+      <div class="popular-badge">RECOMMENDED</div>
+      <h3>End-to-End</h3>
+      <p class="plan-desc">We fully own the build — sponsors, exhibitors, integrations, customizations, the works.</p>
+      <div class="dfy-price">Custom</div>
+      <p class="price-note">tailored to your event scope</p>
+      <button class="btn-cta btn-highlight" onclick="window.open('#book-a-call')">BOOK A CALL</button>
+      <a class="btn-link" href="#book-a-call">Get a customized quote</a>
     </div>
-
-    <!-- Scope Comparison -->
-    <div class="scope-section">
-      <h2>Detailed Scope Comparison</h2>
-      <table class="scope-table">
-        <thead>
-          <tr>
-            <th>Scope of Work</th>
-            <th>Quick Launch</th>
-            <th>End-to-End</th>
-            <th>Premiere Runshow</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>Event discovery and workflow planning</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Registration workflows designed and configured</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Custom registration forms built and validated</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Attendee data setup and management</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>QR code generation and validation flows configured</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Check-in, access, and attendance flows prepared</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Agenda structure mapped to sessions and speakers</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Event communication workflows configured (email)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Attendee mobile app configured and tested</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Exhibitor and sponsor workflows (standard)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Advanced ticketing and access logic implemented</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>WhatsApp communication flows configured*</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Networking workflows (chat and meetings) configured</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Exhibitor onboarding and lead-capture setup</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Sponsor benefit mapping and execution workflows</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Exhibition floor plan configured</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>White-label branding applied across attendee touchpoints</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Dry runs conducted to simulate real event flows</td><td class="num">1</td><td class="num">2</td><td class="num">4</td></tr>
-          <tr><td>Implementation tracking and milestone ownership</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Closed coordination channel for execution</td><td class="dash">—</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Dedicated implementation lead</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
-          <tr><td>Priority SLA and escalation ownership</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
-          <tr><td>Live event-day monitoring and escalation management</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
-          <tr><td>Post-event data exports and structured handover</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
-          <tr><td>Post-event reporting support</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
-          <tr><td>Complete training for your team for future events</td><td class="dash">—</td><td class="dash">—</td><td class="check">✓</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Add-ons -->
-    <div class="addons-section">
-      <h2>Optional Add-Ons</h2>
-      <p class="subtitle">These apply across all packages and are added only when required.</p>
-      <table class="addons-table">
-        <thead>
-          <tr>
-            <th>Add-on</th>
-            <th>Pricing (USD)</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr><td>High-volume attendee handling (2,000+)</td><td>$300 per additional 1,000 attendees</td></tr>
-          <tr><td>On-site Zoho Backstage expert (same country)</td><td>$700 per expert per event</td></tr>
-          <tr><td>On-site Zoho Backstage expert (international)</td><td>$900 per expert per event</td></tr>
-          <tr><td>Printer rentals (delivery, setup, testing included)</td><td>$30 per unit</td></tr>
-          <tr><td>Laptop rentals (delivery, setup, testing included)</td><td>$50 per unit</td></tr>
-          <tr><td>Branded event microsite design (up to 8 pages)</td><td>$600 per event</td></tr>
-          <tr><td>Regular badge printing (standard stock)</td><td>$1 per badge</td></tr>
-          <tr><td>Premium / VIP badge printing</td><td>$1.50 per badge</td></tr>
-        </tbody>
-      </table>
-
-      <div class="notes">
-        <h4>Notes</h4>
-        <ul>
-          <li>WhatsApp message credits are purchased directly from Meta and are not included.</li>
-          <li>Travel and accommodation for international on-site support are billed at actuals.</li>
-          <li>Rush timelines or exceptional operational complexity may require scope revalidation.</li>
-        </ul>
-      </div>
-    </div>
-
   </div>
+
+  <!-- Feature checklists under each card -->
+  <div class="dfy-features">
+    <!-- Quick Launch features -->
+    <div class="dfy-feature-col">
+      <h4>What's included</h4>
+      <ul>
+        <li><span class="feat-check">&#10003;</span> Event setup and configuration</li>
+        <li><span class="feat-check">&#10003;</span> Ticket types and pricing tiers</li>
+        <li><span class="feat-check">&#10003;</span> Payment gateway integration</li>
+        <li><span class="feat-check">&#10003;</span> Registration forms built and validated</li>
+        <li><span class="feat-check">&#10003;</span> Email communication infrastructure</li>
+        <li><span class="feat-check">&#10003;</span> 2-day agenda with sessions and speakers</li>
+        <li><span class="feat-check">&#10003;</span> QR code check-in flows</li>
+        <li><span class="feat-check">&#10003;</span> Attendee data setup</li>
+        <li><span class="feat-check">&#10003;</span> Event pushed live within 5 working days</li>
+        <li><span class="feat-check">&#10003;</span> Post-event data export and handover</li>
+      </ul>
+    </div>
+    <!-- End-to-End features -->
+    <div class="dfy-feature-col popular-features">
+      <h4>Everything in Quick Launch, plus</h4>
+      <ul>
+        <li><span class="feat-check">&#10003;</span> Sponsor and exhibitor workflow setup</li>
+        <li><span class="feat-check">&#10003;</span> Exhibition floor plan configuration</li>
+        <li><span class="feat-check">&#10003;</span> Exhibitor onboarding and lead-capture</li>
+        <li><span class="feat-check">&#10003;</span> Advanced ticketing and access logic</li>
+        <li><span class="feat-check">&#10003;</span> White-label branding across touchpoints</li>
+        <li><span class="feat-check">&#10003;</span> Database and CRM integrations</li>
+        <li><span class="feat-check">&#10003;</span> Custom workflows and automations</li>
+        <li><span class="feat-check">&#10003;</span> WhatsApp communication flows</li>
+        <li><span class="feat-check">&#10003;</span> Networking, chat, and meeting workflows</li>
+        <li><span class="feat-check">&#10003;</span> Multi-session complex agenda support</li>
+        <li><span class="feat-check">&#10003;</span> Dry runs to simulate real event flows</li>
+        <li><span class="feat-check">&#10003;</span> Dedicated implementation lead</li>
+        <li><span class="feat-check">&#10003;</span> Implementation tracking and milestone ownership</li>
+        <li><span class="feat-check">&#10003;</span> Closed coordination channel</li>
+        <li><span class="feat-check">&#10003;</span> Post-event reporting and team training</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Add-ons -->
+  <div class="addons-strip">
+    <h3>Optional Add-Ons</h3>
+    <div class="addon-items">
+      <div class="addon-item">
+        <div class="addon-name">Printing unit</div>
+        <div class="addon-desc" style="font-size:11px; color:#94a3b8; margin-bottom:6px;">Printer + laptop, delivery, setup, testing</div>
+        <div class="addon-price">$50 <span class="addon-unit">per unit</span></div>
+      </div>
+      <div class="addon-item">
+        <div class="addon-name">Branded event microsite</div>
+        <div class="addon-desc" style="font-size:11px; color:#94a3b8; margin-bottom:6px;">Custom design, up to 8 pages</div>
+        <div class="addon-price">$600 <span class="addon-unit">per event</span></div>
+      </div>
+      <div class="addon-item">
+        <div class="addon-name">Badge printing</div>
+        <div class="addon-desc" style="font-size:11px; color:#94a3b8; margin-bottom:6px;">Standard $1 / Premium $1.50 per badge</div>
+        <div class="addon-price">From $1 <span class="addon-unit">per badge</span></div>
+      </div>
+      <div class="addon-item addon-custom">
+        <div class="addon-name">On-site expert support</div>
+        <div class="addon-desc" style="font-size:11px; color:#94a3b8; margin-bottom:6px;">Pricing based on event requirements</div>
+        <div class="addon-price">Book a call to discuss</div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <ul>
+        <li>WhatsApp message credits are purchased directly from Meta and are not included.</li>
+        <li>Travel and accommodation for on-site support are billed at actuals.</li>
+        <li>Rush timelines or exceptional complexity may require scope revalidation.</li>
+      </ul>
+    </div>
+  </div>
+
 </div>
 
 <script>
